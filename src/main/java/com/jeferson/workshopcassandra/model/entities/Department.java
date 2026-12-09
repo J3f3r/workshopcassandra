@@ -1,4 +1,4 @@
-package com.jeferson.workshopcassandra.models.entities;
+package com.jeferson.workshopcassandra.model.entities;
 
 import java.util.UUID;
 
