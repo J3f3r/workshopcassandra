@@ -31,4 +31,16 @@ public class DepartmentService {
 		Department entity = result.orElseThrow(() -> new ResourceNotFoundException("Id não encontrado"));
 		return new DepartmentDTO(entity);
 	}
+	
+	public DepartmentDTO insert (DepartmentDTO dto) {
+		Department entity = new Department();
+		entity.setId(UUID.randomUUID());// pois nao eh autoincremental
+		copyDtoToEntity(entity, dto);
+		entity = repository.save(entity);
+		return new DepartmentDTO(entity);
+	}
+
+	private void copyDtoToEntity(Department entity, DepartmentDTO dto) {// metodo aux reutilizavel
+		entity.setName(dto.getName());
+	}
 }
