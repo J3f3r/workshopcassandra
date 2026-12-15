@@ -51,6 +51,14 @@ public class DepartmentService {
 		entity = repository.save(entity);
 		return new DepartmentDTO(entity);
 	}
+	
+	public void deleteById(UUID id) {
+		if(!repository.existsById(id)) {
+			throw new ResourceNotFoundException("Id não encontrado");
+		}
+		
+		repository.deleteById(id);
+	}
 
 	private void copyDtoToEntity(DepartmentDTO dto, Department entity) {// metodo aux reutilizavel
 		entity.setName(dto.getName());
