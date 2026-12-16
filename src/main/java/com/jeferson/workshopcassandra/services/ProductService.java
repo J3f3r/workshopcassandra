@@ -1,7 +1,9 @@
 package com.jeferson.workshopcassandra.services;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
@@ -31,5 +33,8 @@ public class ProductService {
 		return result.orElseThrow(() -> new ResourceNotFoundException("Id não encontrado"));
 	}
 	
-
+	public List<ProductDTO> findByDepartments(String departments) {
+		List<Product> list = repository.findByDepartments(departments);
+		return list.stream().map(x -> new ProductDTO(x)).collect(Collectors.toList());
+	}
 }
